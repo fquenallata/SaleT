@@ -1,7 +1,14 @@
-import { images } from "@/constants";
+import { icons, images } from "@/constants";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { Animated, ImageBackground, Pressable, Text, View } from "react-native";
+import {
+  Animated,
+  Image,
+  ImageBackground,
+  Pressable,
+  Text,
+  View,
+} from "react-native";
 import InputField from "../../components/InputField";
 import { validateEmail } from "../../validations/validation";
 
@@ -28,6 +35,11 @@ const SignUp = () => {
     email: null as string | null,
     password: null as string | null,
   });
+
+  const onLoginGooglePress = async () => {
+    console.log("Google login called");
+    // Aquí iría la lógica para iniciar sesión con Google
+  };
 
   const onLoginPress = async () => {
     console.log("Sign in called with:", { email, password });
@@ -274,7 +286,7 @@ const SignUp = () => {
           </View>
 
           {/* Card */}
-          <View className="w-[300px] h-[350px]">
+          <View className="w-[300px] h-[430px]">
             {/* Contenedor animado */}
             <Animated.View
               style={{
@@ -341,11 +353,35 @@ const SignUp = () => {
 
                   <Pressable
                     onPress={onLoginPress}
-                    className="w-[120px] h-[40px] items-center justify-center rounded-md border-2 border-[#323232] bg-white"
+                    className="w-[140px] h-[40px] items-center justify-center rounded-md border-2 border-[#323232] bg-white"
                     style={hardShadow}
                   >
                     <Text className="text-[17px] font-semibold text-[#323232]">
-                      {`Let's go!`}
+                      {`Continue >>`}
+                    </Text>
+                  </Pressable>
+
+                  {/*OR -----------onLoginGooglePress */}
+                  <View className="w-full flex-row items-center justify-center gap-[5px]">
+                    <View className="flex-1 h-[3px] rounded-full bg-[#666]" />
+
+                    <Text className="font-semibold text-[#323232]">OR</Text>
+
+                    <View className="flex-1 h-[3px] rounded-full bg-[#666]" />
+                  </View>
+
+                  <Pressable
+                    onPress={onLoginGooglePress}
+                    className="
+                     flex-row gap-3 w-[250px] h-[40px] items-center justify-center rounded-md border-2 border-[#323232] bg-white"
+                    style={hardShadow}
+                  >
+                    <Image
+                      source={icons.google}
+                      style={{ width: 22, height: 22 }}
+                    />
+                    <Text className="text-[17px] font-semibold text-[#323232]">
+                      {`Continue with Google`}
                     </Text>
                   </Pressable>
                 </View>
@@ -408,6 +444,30 @@ const SignUp = () => {
                   >
                     <Text className="text-[17px] font-semibold text-[#323232]">
                       Confirm!
+                    </Text>
+                  </Pressable>
+
+                  {/*OR ----------- */}
+                  <View className="w-full flex-row items-center justify-center gap-[5px]">
+                    <View className="flex-1 h-[3px] rounded-full bg-[#666]" />
+
+                    <Text className="font-semibold text-[#323232]">OR</Text>
+
+                    <View className="flex-1 h-[3px] rounded-full bg-[#666]" />
+                  </View>
+
+                  <Pressable
+                    onPress={onLoginGooglePress}
+                    className="
+                     flex-row gap-3 w-[250px] h-[40px] items-center justify-center rounded-md border-2 border-[#323232] bg-white"
+                    style={hardShadow}
+                  >
+                    <Image
+                      source={icons.google}
+                      style={{ width: 22, height: 22 }}
+                    />
+                    <Text className="text-[17px] font-semibold text-[#323232]">
+                      {`Continue with Google`}
                     </Text>
                   </Pressable>
                 </View>
