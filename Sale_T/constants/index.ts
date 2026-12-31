@@ -7,7 +7,7 @@ import lock from "@/assets/icons/lock.png";
 import person from "@/assets/icons/person.png";
 import products from "@/assets/icons/products.png";
 import settings from "@/assets/icons/settings.png";
-import signUpCar from "@/assets/images/signUpCar.jpg";
+import signIn_Up from "@/assets/images/signIn-Up.jpg";
 
 export const icons = {
   person,
@@ -22,5 +22,5 @@ export const icons = {
 };
 
 export const images = {
-  signUpCar,
+  signIn_Up,
 };

@@ -1,51 +1,125 @@
+import { useState } from "react";
 import {
-  Image,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  Text,
   TextInput,
-  TouchableWithoutFeedback,
   View,
+  type KeyboardTypeOptions,
+  type TextStyle,
 } from "react-native";
 
-import { InputFieldProps } from "@/types/type";
+interface InputProps {
+  placeholder?: string;
+  value?: string;
+  onChangeText?: (text: string) => void;
+  onBlur?: () => void;
+  secureTextEntry?: boolean;
+  keyboardType?: KeyboardTypeOptions;
+
+  // Dimensions
+  width?: number;
+  height?: number;
+
+  // Border
+  borderWidth?: number;
+  borderColor?: string;
+  borderRadius?: number;
+
+  // Colors
+  backgroundColor?: string;
+  textColor?: string;
+  placeholderColor?: string;
+  focusColor?: string;
+
+  // Typography
+  fontSize?: number;
+  fontWeight?: TextStyle["fontWeight"];
+
+  // Shadow
+  shadow?: boolean;
+  shadowOffset?: {
+    width: number;
+    height: number;
+  };
+}
 
 const InputField = ({
-  label,
-  icon,
+  placeholder = "Enter text",
+  value,
+  onChangeText,
+  onBlur,
   secureTextEntry = false,
-  labelStyle,
-  containerStyle,
-  inputStyle,
-  iconStyle,
-  className,
-  ...props
-}: InputFieldProps) => {
+  keyboardType = "default",
+
+  // Dimensions
+  width = 250,
+  height = 40,
+
+  // Border
+  borderWidth = 2,
+  borderColor = "#323232",
+  borderRadius = 5,
+
+  // Colors
+  backgroundColor = "#fff",
+  textColor = "#323232",
+  placeholderColor = "#666",
+  focusColor = "#2d8cf0",
+
+  // Typography
+  fontSize = 15,
+  fontWeight = "600",
+
+  // Shadow
+  shadow = true,
+  shadowOffset = { width: 4, height: 4 },
+}: InputProps) => {
+  const [isFocused, setIsFocused] = useState(false);
+
+  const hardShadow = shadow
+    ? {
+        shadowColor: "#323232",
+        shadowOffset,
+        shadowOpacity: 1,
+        shadowRadius: 0,
+        elevation: 0,
+      }
+    : {};
+
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    <View
+      style={[
+        {
+          width,
+          height,
+          borderWidth,
+          borderColor: isFocused ? focusColor : borderColor,
+          borderRadius,
+          backgroundColor,
+          paddingHorizontal: 10,
+          justifyContent: "center",
+        },
+        hardShadow,
+      ]}
     >
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View className="my-2 w-full">
-          <Text className={`text-lg font-JakartaSemiBold mb-3 ${labelStyle}`}>
-            {label}
-          </Text>
-          <View
-            className={`flex flex-row justify-start items-center relative bg-neutral-100 rounded-full border border-neutral-100 focus:border-primary-500  ${containerStyle}`}
-          >
-            {icon && (
-              <Image source={icon} className={`w-6 h-6 ml-4 ${iconStyle}`} />
-            )}
-            <TextInput
-              className={`rounded-full p-4 font-JakartaSemiBold text-[15px] flex-1 ${inputStyle} text-left`}
-              secureTextEntry={secureTextEntry}
-              {...props}
-            />
-          </View>
-        </View>
-      </TouchableWithoutFeedback>
-    </KeyboardAvoidingView>
+      <TextInput
+        style={{
+          color: textColor,
+          fontSize,
+          fontWeight,
+          padding: 0,
+        }}
+        placeholder={placeholder}
+        placeholderTextColor={placeholderColor}
+        value={value}
+        onChangeText={onChangeText}
+        secureTextEntry={secureTextEntry}
+        keyboardType={keyboardType}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => {
+          setIsFocused(false);
+          onBlur?.();
+        }}
+      />
+    </View>
   );
 };
 
